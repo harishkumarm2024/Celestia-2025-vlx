@@ -1,0 +1,57 @@
+git add .
+git commit -m 
+import { useState } from 'react';
+import { Navbar } from './components/navbar';
+import { HomePage } from './components/home-page';
+import { AuthPage } from './components/auth-page';
+import { ProfilePage } from './components/profile-page';
+import { MarketplacePage } from './components/marketplace-page';
+import { ListingDetailPage } from './components/listing-detail-page';
+import { NewListingPage } from './components/new-listing-page';
+import { LostFoundPage } from './components/lost-found-page';
+import { ChatPage } from './components/chat-page';
+
+type Page = 'home' | 'auth' | 'profile' | 'marketplace' | 'listing-detail' | 'new-listing' | 'lost-found' | 'chat';
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<Page>('home');
+
+  const navigate = (page: Page) => {
+    setCurrentPage(page);
+  };
+
+  const renderCurrentPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage onNavigate={navigate} />;
+      case 'auth':
+        return <AuthPage onNavigate={navigate} />;
+      case 'profile':
+        return <ProfilePage onNavigate={navigate} />;
+      case 'marketplace':
+        return <MarketplacePage onNavigate={navigate} />;
+      case 'listing-detail':
+        return <ListingDetailPage onNavigate={navigate} />;
+      case 'new-listing':
+        return <NewListingPage onNavigate={navigate} />;
+      case 'lost-found':
+        return <LostFoundPage onNavigate={navigate} />;
+      case 'chat':
+        return <ChatPage onNavigate={navigate} />;
+      default:
+        return <HomePage onNavigate={navigate} />;
+    }
+  };
+
+  // Pages that don't show the navbar
+  const noNavbarPages: Page[] = ['auth', 'chat'];
+  const showNavbar = !noNavbarPages.includes(currentPage);
+
+  return (
+    <div className="dark min-h-screen bg-background">
+      {showNavbar && <Navbar currentPage={currentPage} onNavigate={navigate} />}
+      {renderCurrentPage()}
+    </div>
+  );
+}
+git push origin main
